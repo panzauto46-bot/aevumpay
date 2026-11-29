@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AevumPay — Stablecoin Payment Links (UI/UX v3, reference build)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23F7D117'/%3E%3Ctext x='50' y='68' font-size='52' font-family='Arial' font-weight='bold' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/integration.css">
+</head>
+<body>
+
+<header class="canvas-head">
+  <div class="canvas-head-inner">
+    <div>
+      <h1>AevumPay <span class="vtag">UI/UX v3</span></h1>
+      <p>Stablecoin payment links with automatic splits &amp; spend caps on the Aevum testnet (tUSD8). Built 1:1 from Pandu's reference video — every screen in the live phone is clickable.</p>
+    </div>
+    <div class="head-meta">
+      <span class="meta-chip">QDay · Aevum Builder Challenge #1</span>
+      <span class="meta-chip">Deadline 11 Dec 2026</span>
+    </div>
+  </div>
+</header>
+
+<main class="canvas">
+
+  <section class="demo-zone" id="demo">
+    <div class="demo-copy">
+      <h2>Live demo — tap through the app</h2>
+      <p>Start on Home: tap <strong>Send</strong> to open the calculator keypad, type <strong>143 × 2</strong>, then swipe right to confirm. Tap <strong>Request</strong> to create a payment link. The floating pill at the bottom switches between Recipients, Home, and Links.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center">
+        <span class="mode-badge" id="modeBadge"><span class="md-dot"></span><span id="modeText">Mode demo</span></span>
+        <button class="wallet-btn" id="btnWallet" type="button">Hubungkan Wallet</button>
+        <span class="wallet-chip" id="walletChip" hidden><span id="walletAddr"></span><span class="wc-bal" id="walletBal"></span></span>
+        <a class="wallet-btn" style="text-decoration:none" href="pay.html?link=1">Buka halaman bayar demo ↗</a>
+      </div>
+      <p style="margin-top:10px;font-size:13px">Tanpa wallet / kontrak belum ter-deploy, aplikasi jalan <strong>mode demo</strong> (data contoh). Hubungkan MetaMask untuk membaca saldo tUSD8 asli di testnet Aevum.</p>
+      <div class="jump-row" id="jumpRow" role="group" aria-label="Jump to screen"></div>
+      <ul class="demo-notes">
+        <li><strong>Home</strong> — balance, Send / Request pills, spending card, white Transactions sheet.</li>
+        <li><strong>Links</strong> — each payment link is a digital card: freeze, spend cap, settings, on/off toggle.</li>
+        <li><strong>Recipients</strong> — split contacts grid + accounts sheet. Tap a person to send to them.</li>
+        <li><strong>Send</strong> — working calculator keypad, swipe-to-confirm, full-green success screen.</li>
+      </ul>
+    </div>
+
+    <div class="phone phone-live" aria-label="Interactive AevumPay demo">
+      <div class="phone-screen" id="liveScreen"><!-- rendered by app.js --></div>
+      <div class="sheet-root" id="sheetRoot"></div>
+      <div class="toast-root" id="toastRoot"></div>
+    </div>
+  </section>
+
+  <section class="grid-zone">
+    <h2 class="zone-title">All screens</h2>
+    <p class="zone-sub">The same screens laid out for review, in flow order.</p>
+    <div class="screen-grid" id="screenGrid"><!-- rendered by app.js --></div>
+  </section>
+
+  <section class="ds-zone">
+    <h2 class="zone-title">Design tokens (from reference)</h2>
+    <div class="ds-grid">
+      <div class="ds-card">
+        <h3>Palette</h3>
+        <div class="swatches">
+          <div class="swatch"><span style="background:#0B0B0D;border:1px solid #2A2A2E"></span><div><strong>Black</strong><code>#0B0B0D</code><small>Dark screens</small></div></div>
+          <div class="swatch"><span style="background:#FFFFFF;border:1px solid #E4E4E7"></span><div><strong>White sheet</strong><code>#FFFFFF</code><small>Sheets &amp; Send</small></div></div>
+          <div class="swatch"><span style="background:#F7D117"></span><div><strong>Card yellow</strong><code>#F7D117</code><small>Link card 1</small></div></div>
+          <div class="swatch"><span style="background:#25DDB8"></span><div><strong>Card teal</strong><code>#25DDB8</code><small>Link card 2</small></div></div>
+          <div class="swatch"><span style="background:#2FA3EC"></span><div><strong>Card blue</strong><code>#2FA3EC</code><small>Link card 3</small></div></div>
+          <div class="swatch"><span style="background:#22C93F"></span><div><strong>Success green</strong><code>#22C93F</code><small>Confirmation</small></div></div>
+        </div>
+      </div>
+      <div class="ds-card">
+        <h3>Typography &amp; components</h3>
+        <p class="type-display">Inter — everything, tight tracking on amounts</p>
+        <p class="type-body">Big balance numerals, grey secondary labels, pill buttons, floating black nav pill, white bottom sheets with grab handle.</p>
+        <div class="btn-row" style="margin-top:16px">
+          <button class="pill-btn pill-white" type="button">Send</button>
+          <button class="pill-btn pill-dark" type="button">Request</button>
+          <button class="pill-btn pill-white" type="button">Order a card</button>
+        </div>
+      </div>
+      <div class="ds-card">
+        <h3>Reference mapping</h3>
+        <ul class="principles">
+          <li><strong>Digital cards → payment links.</strong> Freeze = pause link, limit = spend cap, toggle = active/revoked.</li>
+          <li><strong>Send → pay tUSD8</strong> with the calculator keypad + swipe confirm.</li>
+          <li><strong>Request → create a payment link</strong> with automatic split.</li>
+          <li><strong>Transactions sheet → on-chain history</strong> with explorer hashes (Phase 3).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer class="canvas-foot">
+    <p>AevumPay — frontend v3 (Phase 1 mockup, mock data, reference-faithful). Smart contract &amp; testnet integration follow after design approval. · QDay Aevum Builder Challenge #1</p>
+  </footer>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/abi.js"></script>
+<script src="js/mock-data.js"></script>
+<script src="js/wallet.js"></script>
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
